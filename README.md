@@ -1,12 +1,19 @@
 # Overview
 This app uses React 19 and Next.js 15 (the latest versions), plus Typescript for type safety and ESLint for code quality and formatting.
 
-## Steps
-### Add TypeScript types 
-We are preventing runtime errors for simply typos or unexpected data types. We can inspect available properties. If API changes, we'll catch breaking changes immediately.
-### Add Data Fetching Logic (on Server)
+## Steps Taken
+#### Add TypeScript types 
+We are preventing runtime errors because of silly typos or given unexpected data types. We can easily inspect available properties. If API changes, we'll catch breaking changes immediately.
+#### Add Data Fetching Logic (on Server)
 We are using server rendering for the data, keeping the data logic separate from the client/UI components. Unit testing these pure functions is easy, functions are reusable, and filter logic is centralized for easier optimization. 
-### Add Unit Test For exercise-utils/Pure Functions
+#### Add Unit Test For exercise-utils/Pure Functions
+#### Add Basic Two-Pane Design, with basic search box, exercise list, and exercise detail pane with video player. 
+Uses CSS Flexbox to create responsive two-pane layout and some basic mobile breakpoints. No external frameworks used.
+#### Add Basic Accessiblity Features
+Keyboard navigation, keyboard activation with enter and space bar triggers, ARIA labels on all buttons, Semantic HTML, focuse styles indicators, and role attributes all in place. 
+#### Bug Squashed - New Video Not Loading
+Upon selection of new exercise, browser was not refreshing to load the new exercise video. Added useRef to access the video URL directly from the DOM, useEffect to force a browser reload new video source, and key prop to force React to create a new video element as well.
+
 
 # Boilerplate README from create-next-app
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
