@@ -1,6 +1,8 @@
 # Overview
 This app uses React 19 and Next.js 15 (the latest versions), plus Typescript for type safety and ESLint for code quality and formatting.
 
+## Steps
+### Add TypeScript types 
 
 # Boilerplate README from create-next-app
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

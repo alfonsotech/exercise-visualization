@@ -14,6 +14,7 @@ export interface Exercise {
     audio?: ExerciseAudio | null;
 }
 
+// Separate interfaces because of nested objects.
 export interface ExerciseVideo {
     url: string;
     is_flipped: boolean;
