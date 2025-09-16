@@ -3,6 +3,9 @@ This app uses React 19 and Next.js 15 (the latest versions), plus Typescript for
 
 ## Steps
 ### Add TypeScript types 
+We are preventing runtime errors for simply typos or unexpected data types. We can inspect available properties. If API changes, we'll catch breaking changes immediately.
+### Add Data Fetching Logic (on Server)
+We are using server rendering for the data, keeping the data logic separate from the client/UI components. Unit testing these pure functions is easy, functions are reusable, and filter logic is centralized for easier optimization. 
 
 # Boilerplate README from create-next-app
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
