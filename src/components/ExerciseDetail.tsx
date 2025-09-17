@@ -1,19 +1,64 @@
-import { ParsedExercise } from '@/types/exercise';
+import { GroupedExercise } from '@/types/exercise';
 import { useEffect, useRef } from 'react';
 
 interface ExerciseDetailProps {
-  exercise: ParsedExercise | null;
+  exercise: GroupedExercise | null;
+  selectedVariationIndex: number;
 }
 
-export function ExerciseDetail({ exercise }: ExerciseDetailProps) {
+export function ExerciseDetail({ exercise, selectedVariationIndex }: ExerciseDetailProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const audioRef = useRef<HTMLAudioElement>(null);
 
-  // Force video to reload when exercise changes
+  // Force video to reload when exercise or variation changes
+  const currentVideo = exercise?.variations[selectedVariationIndex]?.video;
+  const currentAudio = exercise?.variations[selectedVariationIndex]?.audio;
+  
   useEffect(() => {
-    if (videoRef.current && exercise?.video?.url) {
+    if (videoRef.current && currentVideo?.url) {
       videoRef.current.load();
     }
-  }, [exercise?.video?.url]);
+    if (audioRef.current && currentAudio?.url) {
+      audioRef.current.load();
+    }
+  }, [currentVideo?.url, currentAudio?.url]);
+
+  // Sync audio with video playback
+  useEffect(() => {
+    const video = videoRef.current;
+    const audio = audioRef.current;
+    
+    if (!video || !audio) return;
+
+    const syncAudioWithVideo = () => {
+      if (video.paused) {
+        audio.pause();
+      } else {
+        audio.currentTime = video.currentTime;
+        audio.play();
+      }
+    };
+
+    const syncVolumeWithVideo = () => {
+      audio.volume = video.volume;
+      audio.muted = video.muted;
+    };
+
+    video.addEventListener('play', syncAudioWithVideo);
+    video.addEventListener('pause', syncAudioWithVideo);
+    video.addEventListener('seeked', syncAudioWithVideo);
+    video.addEventListener('volumechange', syncVolumeWithVideo);
+
+    // Initial sync
+    syncVolumeWithVideo();
+
+    return () => {
+      video.removeEventListener('play', syncAudioWithVideo);
+      video.removeEventListener('pause', syncAudioWithVideo);
+      video.removeEventListener('seeked', syncAudioWithVideo);
+      video.removeEventListener('volumechange', syncVolumeWithVideo);
+    };
+  }, [currentVideo?.url, currentAudio?.url]);
 
   if (!exercise) {
     return (
@@ -27,24 +72,34 @@ export function ExerciseDetail({ exercise }: ExerciseDetailProps) {
     <div className="exercise-detail">
       <header className="exercise-header">
         <h2>{exercise.name}</h2>
-        {exercise.side && (
-          <span className="exercise-side">({exercise.side.replace('_', ' ')})</span>
-        )}
       </header>
 
-      {exercise.video?.url && (
+      {currentVideo?.url && (
         <div className="exercise-video">
-          <div className={`video-container ${exercise.video.is_flipped ? 'video-flipped' : ''}`}>
+          <div className={`video-container ${currentVideo.is_flipped ? 'video-flipped' : ''}`}>
             <video
               ref={videoRef}
               controls
+              muted
+              autoPlay
               preload="metadata"
               className="video-player"
-              key={exercise.video.url} // Force React to create new video element
+              key={currentVideo.url} // Force React to create new video element
             >
-              <source src={exercise.video.url} type="video/mp4" />
+              <source src={currentVideo.url} type="video/mp4" />
               Your browser does not support the video tag.
             </video>
+            
+            {/* Hidden audio element synced with video */}
+            {currentAudio?.url && (
+              <audio
+                ref={audioRef}
+                preload="metadata"
+                key={currentAudio.url}
+                src={currentAudio.url}
+                style={{ display: 'none' }}
+              />
+            )}
           </div>
         </div>
       )}

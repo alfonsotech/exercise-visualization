@@ -1,10 +1,11 @@
-import { fetchExercises, parseExercises } from '@/lib/exercise-utils';
+import { fetchExercises, parseExercises, groupExercisesByVideo } from '@/lib/exercise-utils';
 import { ExerciseLibrary } from '@/components/ExerciseLibrary';
 
 export default async function Home() {
   // Server-side data fetching - runs at build time and on server
   const rawExercises = await fetchExercises();
-  const exercises = parseExercises(rawExercises);
+  const parsedExercises = parseExercises(rawExercises);
+  const exercises = groupExercisesByVideo(parsedExercises);
 
   return (
     <div className="app-container">

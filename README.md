@@ -3,7 +3,7 @@ This app uses React 19 and Next.js 15 (the latest versions), plus Typescript for
 #### Video Optimization Strategy
 Using native HTML5 video elements instead of react-video for AWS S3/CloudFront hosted videos. Assumption is that these videos are already optimized and web-encoded, making additional optimization or transcoding unnecessary and avoiding performance overhead.
 #### Video Mirroring Solution
-Accepting flipped video controls on mirrored exercise videos that demonstrate bilateral movements. This maintains simplicity while preserving video content clarity for both sides of the body.
+Accepting reverse direction on video controls on mirrored exercise videos that demonstrate bilateral movements. This maintains simplicity while preserving video content clarity for both sides of the body.
 
 ## Steps Taken
 #### Add TypeScript types 
@@ -17,7 +17,8 @@ Uses CSS Flexbox to create responsive two-pane layout and some basic mobile brea
 Keyboard navigation, keyboard activation with enter and space bar triggers, ARIA labels on all buttons, Semantic HTML, focuse styles indicators, and role attributes all in place. 
 #### Bug Squashed - New Video Not Loading
 Upon selection of new exercise, browser was not refreshing to load the new exercise video. Added useRef to access the video URL directly from the DOM, useEffect to force a browser reload new video source, and key prop to force React to create a new video element as well.
-
+#### Video Display and Autoplay, VideoGrouping
+Group exercises by video URL to eliminate duplicate list entries for bilateral movements. Side selection buttons (Left Arm, Right Arm, etc.) are placed directly in the exercise list for immediate access. Non-flipped versions of bilateral-movement videos are prioritized and shown first by default. Videos autoplay when selected or when switching between variations, but with muted audio to comply with browser policies.
 
 # Boilerplate README from create-next-app
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

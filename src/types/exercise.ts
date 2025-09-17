@@ -30,6 +30,20 @@ export interface ParsedExercise extends Omit<Exercise, 'muscle_groups' | 'equipm
   equipment_required_list: string[];
 }
 
+// Grouped exercise for handling bilateral variations
+export interface GroupedExercise extends Omit<ParsedExercise, 'side' | 'video' | 'audio'> {
+  variations: {
+    side: string;
+    video: ExerciseVideo | null;
+    audio: ExerciseAudio | null;
+    originalExerciseId: string;
+  }[];
+  // Primary video for display when no side is selected
+  primaryVideo: ExerciseVideo | null;
+  // Primary audio for display when no side is selected
+  primaryAudio: ExerciseAudio | null;
+}
+
 // Application wide state
 export interface ExerciseAppState {
   exercises: Exercise[];
