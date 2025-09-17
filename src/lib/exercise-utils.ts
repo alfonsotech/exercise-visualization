@@ -115,7 +115,7 @@ export function groupExercisesByVideo(exercises: ParsedExercise[]): GroupedExerc
   return groupedExercises;
 }
 
-// Search func across name, synonyms, muscle groups, equipment, and movement patterns
+// Search func across name, description, synonyms, muscle groups, equipment, movement patterns, and side
 // include() allows for partial matches 
 // if match is made, stops checking returns out
 export function filterExercises(exercises: ParsedExercise[], searchTerm: string): ParsedExercise[] {
@@ -125,6 +125,8 @@ export function filterExercises(exercises: ParsedExercise[], searchTerm: string)
   
   return exercises.filter(exercise => {
     if (exercise.name.toLowerCase().includes(term)) return true;
+    
+    if (exercise.description?.toLowerCase().includes(term)) return true;
     
     if (exercise.synonyms?.toLowerCase().includes(term)) return true;
 
@@ -137,6 +139,8 @@ export function filterExercises(exercises: ParsedExercise[], searchTerm: string)
     )) return true;
     
     if (exercise.movement_patterns?.toLowerCase().includes(term)) return true;
+    
+    if (exercise.side?.toLowerCase().includes(term)) return true;
     
     return false;
   });
@@ -151,6 +155,8 @@ export function filterGroupedExercises(exercises: GroupedExercise[], searchTerm:
   return exercises.filter(exercise => {
     if (exercise.name.toLowerCase().includes(term)) return true;
     
+    if (exercise.description?.toLowerCase().includes(term)) return true;
+    
     if (exercise.synonyms?.toLowerCase().includes(term)) return true;
 
     if (exercise.muscle_groups_list.some(group => 
@@ -162,6 +168,11 @@ export function filterGroupedExercises(exercises: GroupedExercise[], searchTerm:
     )) return true;
     
     if (exercise.movement_patterns?.toLowerCase().includes(term)) return true;
+    
+    // Search in variations' sides
+    if (exercise.variations.some(variation =>
+      variation.side?.toLowerCase().includes(term)
+    )) return true;
     
     return false;
   });

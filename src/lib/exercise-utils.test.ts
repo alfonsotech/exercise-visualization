@@ -118,7 +118,9 @@ describe('filterExercises', () => {
     {
       id: '1',
       name: 'Push Up',
+      description: 'Lower down and push back up from the floor',
       synonyms: 'press up, floor press',
+      side: 'both',
       muscle_groups_list: ['chest', 'shoulders', 'triceps'],
       equipment_required_list: ['none'],
       movement_patterns: 'push, horizontal',
@@ -127,7 +129,9 @@ describe('filterExercises', () => {
     {
       id: '2',
       name: 'Squat',
+      description: 'Sit back and down, then stand up',
       synonyms: 'air squat, bodyweight squat',
+      side: null,
       muscle_groups_list: ['legs', 'glutes', 'quadriceps'],
       equipment_required_list: ['bodyweight'],
       movement_patterns: 'squat, compound',
@@ -136,7 +140,9 @@ describe('filterExercises', () => {
     {
       id: '3',
       name: 'Plank',
+      description: 'Hold your body straight like a plank',
       synonyms: null,
+      side: 'left_arm',
       muscle_groups_list: ['core', 'abs'],
       equipment_required_list: ['none'],
       movement_patterns: 'isometric, stability',
@@ -218,12 +224,34 @@ describe('filterExercises', () => {
     expect(result).toEqual([]);
   });
 
+  it('should filter by description (case insensitive)', () => {
+    const result = filterExercises(mockExercises, 'floor');
+    expect(result).toHaveLength(1);
+    expect(result[0].name).toBe('Push Up');
+
+    const result2 = filterExercises(mockExercises, 'STRAIGHT');
+    expect(result2).toHaveLength(1);
+    expect(result2[0].name).toBe('Plank');
+  });
+
+  it('should filter by side (case insensitive)', () => {
+    const result = filterExercises(mockExercises, 'both');
+    expect(result).toHaveLength(1);
+    expect(result[0].name).toBe('Push Up');
+
+    const result2 = filterExercises(mockExercises, 'LEFT_ARM');
+    expect(result2).toHaveLength(1);
+    expect(result2[0].name).toBe('Plank');
+  });
+
   it('should handle null synonyms and movement patterns gracefully', () => {
     const exercises: ParsedExercise[] = [
       {
         id: '1',
         name: 'Test Exercise',
+        description: 'Test description',
         synonyms: null,
+        side: null,
         muscle_groups_list: ['test'],
         equipment_required_list: ['none'],
         movement_patterns: null,

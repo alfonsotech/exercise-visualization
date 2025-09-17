@@ -112,6 +112,13 @@ export function ExerciseDetail({ exercise, selectedVariationIndex }: ExerciseDet
       )}
 
       <div className="exercise-metadata">
+        {exercise.synonyms && (
+          <div className="metadata-item">
+            <h4>Also Known As</h4>
+            <p className="synonyms">{exercise.synonyms}</p>
+          </div>
+        )}
+
         {exercise.muscle_groups_list.length > 0 && (
           <div className="metadata-item">
             <h4>Muscle Groups</h4>
@@ -145,13 +152,6 @@ export function ExerciseDetail({ exercise, selectedVariationIndex }: ExerciseDet
           <div className="metadata-item">
             <h4>Alternating Movement</h4>
             <span className="tag">Yes</span>
-          </div>
-        )}
-
-        {exercise.synonyms && (
-          <div className="metadata-item">
-            <h4>Also Known As</h4>
-            <p className="synonyms">{exercise.synonyms}</p>
           </div>
         )}
       </div>
