@@ -23,7 +23,13 @@ Group exercises by video URL to eliminate duplicate list entries for bilateral m
 9. Enhance search functionality, add synonyms to exercise detail pane
 10. Clean up
 
+---
+
+Here is a screenshot of my gitlogs, showing the time stamps for how the time was spent-- two sessions and about 4.5 hours... Longer than I thought I had spent!
+
 ![Screenshot of Git Log](./public/screenshot-git-log.png)
+
+---
 
 # Boilerplate README from create-next-app
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).

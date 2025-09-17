@@ -1,8 +1,8 @@
 import { fetchExercises, parseExercises, groupExercisesByVideo } from '@/lib/exercise-utils';
 import { ExerciseLibrary } from '@/components/ExerciseLibrary';
 
+// Server-side data fetching runs at build time and on server
 export default async function Home() {
-  // Server-side data fetching - runs at build time and on server
   const rawExercises = await fetchExercises();
   const parsedExercises = parseExercises(rawExercises);
   const exercises = groupExercisesByVideo(parsedExercises);
