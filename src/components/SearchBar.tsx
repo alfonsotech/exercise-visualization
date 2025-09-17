@@ -14,6 +14,7 @@ export function SearchBar({ value, onChange, placeholder }: SearchBarProps) {
         placeholder={placeholder}
         className="search-input"
         autoComplete="off"
+        suppressHydrationWarning
       />
       {value && (
         <button 

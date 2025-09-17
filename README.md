@@ -1,5 +1,9 @@
 # Overview
 This app uses React 19 and Next.js 15 (the latest versions), plus Typescript for type safety and ESLint for code quality and formatting.
+#### Video Optimization Strategy
+Using native HTML5 video elements instead of react-video for AWS S3/CloudFront hosted videos. Assumption is that these videos are already optimized and web-encoded, making additional optimization or transcoding unnecessary and avoiding performance overhead.
+#### Video Mirroring Solution
+Accepting flipped video controls on mirrored exercise videos that demonstrate bilateral movements. This maintains simplicity while preserving video content clarity for both sides of the body.
 
 ## Steps Taken
 #### Add TypeScript types 

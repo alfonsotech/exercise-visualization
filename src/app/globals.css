@@ -195,12 +195,43 @@ body {
   margin-bottom: 2rem;
 }
 
-.video-player {
+.video-container {
+  position: relative;
   width: 100%;
   max-width: 600px;
+}
+
+.video-player {
+  width: 100%;
   height: auto;
   border-radius: 0.5rem;
   background: #000;
+}
+
+/* Flip video content but preserve controls */
+.video-flipped .video-player {
+  transform: scaleX(-1);
+}
+
+/* Attempt to flip controls back (WebKit browsers) */
+.video-flipped .video-player::-webkit-media-controls-panel {
+  transform: scaleX(-1);
+}
+
+.video-flipped .video-player::-webkit-media-controls-play-button {
+  transform: scaleX(-1);
+}
+
+.video-flipped .video-player::-webkit-media-controls-timeline {
+  transform: scaleX(-1);
+}
+
+.video-flipped .video-player::-webkit-media-controls-volume-slider {
+  transform: scaleX(-1);
+}
+
+.video-flipped .video-player::-webkit-media-controls-fullscreen-button {
+  transform: scaleX(-1);
 }
 
 .exercise-description {

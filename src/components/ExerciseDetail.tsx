@@ -34,17 +34,18 @@ export function ExerciseDetail({ exercise }: ExerciseDetailProps) {
 
       {exercise.video?.url && (
         <div className="exercise-video">
-          <video
-            ref={videoRef}
-            controls
-            preload="metadata"
-            className="video-player"
-            style={{ transform: exercise.video.is_flipped ? 'scaleX(-1)' : 'none' }}
-            key={exercise.video.url} // Force React to create new video element
-          >
-            <source src={exercise.video.url} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
+          <div className={`video-container ${exercise.video.is_flipped ? 'video-flipped' : ''}`}>
+            <video
+              ref={videoRef}
+              controls
+              preload="metadata"
+              className="video-player"
+              key={exercise.video.url} // Force React to create new video element
+            >
+              <source src={exercise.video.url} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
         </div>
       )}
 
