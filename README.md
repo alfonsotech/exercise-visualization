@@ -25,7 +25,7 @@ Group exercises by video URL to eliminate duplicate list entries for bilateral m
 
 ---
 
-Here is a screenshot of my gitlogs, showing the time stamps for how the time was spent-- two sessions and about 4.5 hours... Longer than I thought I had spent!
+Here is a screenshot of my gitlogs, showing the time stamps for how the time was spent-- two sessions and about 3.5 hours.
 
 ![Screenshot of Git Log](./public/screenshot-git-log.png)
 
